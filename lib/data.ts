@@ -97,10 +97,24 @@ export const projects: Project[] = [
     problem:
       "Three branches were running sales on spreadsheets and separate files — quotations, invoices, stock and payments each lived somewhere else, so no one could see the real position of a customer or a product without asking around.",
     built:
-      "A single Laravel system covering quotations, invoicing, delivery challans, cash memos, inventory, customers, suppliers, expenses, payroll and tender records — 60+ controllers and 40+ models. Access is role- and branch-scoped, so each branch sees its own data while management sees all three. Branch-level and customer-specific pricing, price-change history, inventory movement history and print-ready document templates are built in.",
+      "A single Laravel system the sales and operations teams use every day. Sales documents: quotations in three company formats, invoices, cash memos, and incoming and outgoing delivery challans, with PDF output, terms-and-conditions templates and quotations emailed straight to the customer. Inventory and purchasing: products with branch-level and customer-specific pricing, price-change and stock-movement history, and purchase requests that check stock first. Sales tracking: pending-PO follow-up, payment proof uploads, linked documents, and sales by user, product and customer. Field work: daily work reports and survey visits with remarks and attachments. Finance: expenses by category, cash received, bank details, a tax sheet and a project profit report. HR and payroll: employees, attendance and salary slips. Admin: role- and branch-scoped access so each branch sees its own data while management sees all three, two-factor login, internal group and private chat, an archive and recycle bin, and Excel exports.",
     role: "Solo developer — requirements, schema, backend and UI",
-    stack: ["Laravel", "PHP", "MySQL", "Blade", "Tailwind CSS"],
+    stack: ["Laravel", "PHP", "MySQL", "Blade", "DomPDF", "Laravel Excel"],
     thumbnail: "/projects/fire-safety-erp.svg",
+  },
+  {
+    slug: "attendance-salary",
+    title: "HR & Payroll Management",
+    summary:
+      "Employees, daily attendance and monthly payroll for a multi-branch company, with printable salary slips.",
+    problem:
+      "Attendance was kept on paper and salaries recalculated by hand each month, with advances and deductions tracked separately — slow, and easy to get wrong.",
+    built:
+      "The HR module of the ERP. Employee profiles; daily attendance entered one by one or in bulk from a downloadable template; late, absent, half-day, leave, Sunday and overtime rules controlled from settings; monthly summaries per employee and an attendance report; a payroll sheet with advances, bonuses and deductions and a salary-paid status; and a printable salary slip for each employee and month.",
+    role: "Solo developer",
+    stack: ["Laravel", "PHP", "MySQL", "Blade"],
+    repoUrl: "https://github.com/zohaib298/FST-attendance-and-salary-system",
+    thumbnail: "/projects/attendance-salary.svg",
   },
   {
     slug: "auto-quote",
@@ -127,20 +141,6 @@ export const projects: Project[] = [
     role: "Solo developer — API, front end and tests",
     stack: ["React", "Vite", "Express", "SQL", "Playwright"],
     thumbnail: "/projects/school-management.svg",
-  },
-  {
-    slug: "attendance-salary",
-    title: "Attendance & Salary System",
-    summary:
-      "Daily attendance capture that produces the month's salary sheets.",
-    problem:
-      "Attendance was kept on paper and salaries recalculated by hand each month, with advances and deductions tracked separately — slow, and easy to get wrong.",
-    built:
-      "A Laravel application for daily attendance across branches, rolled up into monthly summaries, with advances, bonuses and deductions applied to generate salary sheets ready to print.",
-    role: "Solo developer",
-    stack: ["Laravel", "PHP", "MySQL"],
-    repoUrl: "https://github.com/zohaib298/FST-attendance-and-salary-system",
-    thumbnail: "/projects/attendance-salary.svg",
   },
   {
     slug: "wa-toolkit",
