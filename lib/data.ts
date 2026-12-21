@@ -115,6 +115,24 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "stock-register",
+    title: "Stock Register — live demo",
+    summary:
+      "Warehouse inventory: stock in and out, bins and racks, low-stock alerts and reports. Opens straight into the dashboard.",
+    problem:
+      "A warehouse needs to know that what the register says is what is on the rack — every bolt, roll and pipe — and who moved it, when.",
+    built:
+      "A full-stack inventory system. Items with SKU and barcode, zones, racks and bins; goods received and goods issued against suppliers and customers; stock adjustments with reasons; current stock kept by database triggers rather than app code; low-stock and out-of-stock alerts; a 14-day movement chart, top movers, stock value and movement reports; users with roles and per-page access, and an audit log. The public demo runs the same code on an in-memory Postgres seeded with sample data, so it opens without a login and resets itself.",
+    role: "Solo developer — database, API and front end",
+    stack: ["Node.js", "Express", "PostgreSQL", "React", "Tailwind CSS"],
+    liveUrl: "https://stock-register-demo.vercel.app",
+    thumbnail: "/projects/stock-register-dashboard.jpg",
+    gallery: [
+      { src: "/projects/stock-register-dashboard.jpg", alt: "Dashboard: stock value, low stock, 14-day movements and alerts", width: 1600, height: 1000 },
+      { src: "/projects/stock-register-items.jpg", alt: "Items with SKU, bin location and live stock", width: 1600, height: 1000 },
+    ],
+  },
+  {
     slug: "mini-erp-demo",
     title: "Mini ERP — live demo",
     summary:
