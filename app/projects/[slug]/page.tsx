@@ -100,6 +100,38 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           </ViewTransition>
         </Reveal>
 
+        {project.gallery && project.gallery.length > 0 && (
+          <Reveal delay={0.12} className="mt-10">
+            <h2 className="text-sm font-semibold uppercase tracking-wide text-accent">
+              Screenshots
+            </h2>
+            <p className="mt-2 text-xs text-muted">
+              Real screens from the system in use. Business figures are blurred.
+            </p>
+            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {project.gallery.map((shot) => (
+                <a
+                  key={shot.src}
+                  href={shot.src}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group block overflow-hidden rounded-xl ring-1 ring-line transition-shadow duration-300 hover:ring-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
+                >
+                  <Image
+                    src={shot.src}
+                    alt={shot.alt}
+                    width={1600}
+                    height={830}
+                    sizes="(min-width: 640px) 50vw, 100vw"
+                    className="h-auto w-full transition-transform duration-300 group-hover:scale-[1.02]"
+                  />
+                  <span className="block px-3 py-2 text-xs text-muted">{shot.alt}</span>
+                </a>
+              ))}
+            </div>
+          </Reveal>
+        )}
+
         <Reveal delay={0.15} className="mt-12 grid grid-cols-1 gap-10 md:grid-cols-3">
           <div className="md:col-span-2 flex flex-col gap-8">
             <div>
