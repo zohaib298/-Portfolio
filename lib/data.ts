@@ -102,7 +102,7 @@ export const projects: Project[] = [
       "A single Laravel system the sales and operations teams use every day. Sales documents: quotations in three company formats, invoices, cash memos, and incoming and outgoing delivery challans, with PDF output, terms-and-conditions templates and quotations emailed straight to the customer. Quick Add: paste a customer inquiry as text, an image, a PDF or an Excel sheet and its product lines are matched to the catalogue — a cached lookup first, then fuzzy matching, then an LLM only for the lines still unmatched, with at most one AI call per inquiry. Inventory and purchasing: products with branch-level and customer-specific pricing, price-change and stock-movement history, and purchase requests that check stock first. Sales tracking: pending-PO follow-up, payment proof uploads, linked documents, and sales by user, product and customer. Field work: daily work reports and survey visits with remarks and attachments. Finance: expenses by category, cash received, bank details, a tax sheet and a project profit report. HR and payroll: employee profiles; daily attendance entered one by one or in bulk from a template; late, absent, half-day, leave, Sunday and overtime rules set per branch; monthly summaries; a payroll sheet with advances, bonuses and deductions; and a printable salary slip for each employee. Sales pipeline: an inquiry that arrives by email is linked in automatically and sorted by city; a quotation is generated from it with the quoted products' datasheets attached, and sent with one click. A WhatsApp follow-up goes to the number in the inquiry automatically, then again after 3 and 7 days if there is no reply, each from the salesperson's own number. The customer's WhatsApp replies appear in the ERP with an estimate of how likely the order is, and every inquiry is tracked through its stages with quotation and conversion rates and a daily report. Admin: role- and branch-scoped access so each branch sees its own data while management sees all three, two-factor login, internal group and private chat, an archive and recycle bin, and Excel exports.",
     role: "Solo developer — requirements, schema, backend and UI",
     stack: ["Laravel", "PHP", "MySQL", "Blade", "DomPDF", "Laravel Excel", "WhatsApp automation", "LLM API"],
-    thumbnail: "/projects/erp/erp-cover.jpg",
+    thumbnail: "/projects/erp-cover.svg",
     gallery: [
       { src: "/projects/erp/erp-dashboard.jpg", alt: "ERP dashboard with branch filter and monthly sales, expense and profit cards" },
       { src: "/projects/erp/sales-pipeline.jpg", alt: "Sales Pipeline: inquiries by city and WhatsApp, stage counts, conversion rate and filters", width: 1600, height: 865 },
@@ -113,44 +113,5 @@ export const projects: Project[] = [
       { src: "/projects/erp/erp-inventory.jpg", alt: "Inventory by branch with sorting, date filter and stock balance (products blurred)", width: 1600, height: 992 },
       { src: "/projects/erp/erp-hr.jpg", alt: "HR module: daily attendance with branch-wise late rule" },
     ],
-  },
-  {
-    slug: "school-management",
-    title: "School Management System",
-    summary:
-      "A 24-module school platform, from admissions through to fee collection and reports.",
-    problem:
-      "Schools run on a dozen disconnected registers — admissions, attendance, exams, fees, transport, library — and the same student data gets written again in each one.",
-    built:
-      "A React front end on an Express API covering students, teachers, admissions, attendance, exams, fees, finance, HR, payroll, timetable, transport, library, inventory, certificates, ID cards, notices, visitors and reports, plus a parent and student portal. Includes print-ready certificates and ID cards, and an end-to-end Playwright test suite over the main flows.",
-    role: "Solo developer — API, front end and tests",
-    stack: ["React", "Vite", "Express", "SQL", "Playwright"],
-    thumbnail: "/projects/school-management.svg",
-  },
-  {
-    slug: "wa-toolkit",
-    title: "WA Toolkit",
-    summary:
-      "A Chrome extension adding saved quick replies to WhatsApp Web.",
-    problem:
-      "Sales staff retype the same handful of replies all day, and the existing extensions for this either do far too much or break whenever WhatsApp Web ships a change.",
-    built:
-      "A Manifest V3 extension built on wa-js: saved quick replies with keyboard shortcuts and assisted sending, stored locally in IndexedDB. Written as a small, readable codebase rather than a patch into someone else's minified bundle, so it stays maintainable.",
-    role: "Solo developer",
-    stack: ["TypeScript", "React", "Chrome MV3", "Vite", "Dexie"],
-    thumbnail: "/projects/wa-toolkit.svg",
-  },
-  {
-    slug: "ai-digital-skills",
-    title: "AI Digital Skills Platform",
-    summary:
-      "A learning platform with a separately deployed API and front end.",
-    problem:
-      "Course material and learner records needed a proper application rather than a folder of files — with real accounts, uploads and a schema behind them.",
-    built:
-      "An Express API handling authentication, request validation, file uploads and a defined SQL schema with seed scripts, paired with a React front end, each deployed as its own service.",
-    role: "Solo developer — API and front end",
-    stack: ["Express 5", "React", "Vite", "SQL", "REST"],
-    thumbnail: "/projects/ai-digital-skills.svg",
   },
 ];
