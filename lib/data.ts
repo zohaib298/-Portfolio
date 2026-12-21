@@ -99,7 +99,7 @@ export const projects: Project[] = [
     problem:
       "Three branches were running sales on spreadsheets and separate files — quotations, invoices, stock and payments each lived somewhere else, so no one could see the real position of a customer or a product without asking around.",
     built:
-      "A single Laravel system the sales and operations teams use every day. Sales documents: quotations in three company formats, invoices, cash memos, and incoming and outgoing delivery challans, with PDF output, terms-and-conditions templates and quotations emailed straight to the customer. Inventory and purchasing: products with branch-level and customer-specific pricing, price-change and stock-movement history, and purchase requests that check stock first. Sales tracking: pending-PO follow-up, payment proof uploads, linked documents, and sales by user, product and customer. Field work: daily work reports and survey visits with remarks and attachments. Finance: expenses by category, cash received, bank details, a tax sheet and a project profit report. HR and payroll: employees, attendance and salary slips. Admin: role- and branch-scoped access so each branch sees its own data while management sees all three, two-factor login, internal group and private chat, an archive and recycle bin, and Excel exports.",
+      "A single Laravel system the sales and operations teams use every day. Sales documents: quotations in three company formats, invoices, cash memos, and incoming and outgoing delivery challans, with PDF output, terms-and-conditions templates and quotations emailed straight to the customer. Inventory and purchasing: products with branch-level and customer-specific pricing, price-change and stock-movement history, and purchase requests that check stock first. Sales tracking: pending-PO follow-up, payment proof uploads, linked documents, and sales by user, product and customer. Field work: daily work reports and survey visits with remarks and attachments. Finance: expenses by category, cash received, bank details, a tax sheet and a project profit report. HR and payroll: employee profiles; daily attendance entered one by one or in bulk from a template; late, absent, half-day, leave, Sunday and overtime rules set per branch; monthly summaries; a payroll sheet with advances, bonuses and deductions; and a printable salary slip for each employee. Admin: role- and branch-scoped access so each branch sees its own data while management sees all three, two-factor login, internal group and private chat, an archive and recycle bin, and Excel exports.",
     role: "Solo developer — requirements, schema, backend and UI",
     stack: ["Laravel", "PHP", "MySQL", "Blade", "DomPDF", "Laravel Excel"],
     thumbnail: "/projects/erp/erp-dashboard.jpg",
@@ -107,23 +107,6 @@ export const projects: Project[] = [
       { src: "/projects/erp/erp-dashboard.jpg", alt: "ERP dashboard with branch filter and monthly sales, expense and profit cards" },
       { src: "/projects/erp/erp-quote.jpg", alt: "Create Quote screen with product lines and Quick Add from a pasted inquiry" },
       { src: "/projects/erp/erp-sales-report.jpg", alt: "Sales report with invoices, cash memos and payment status by branch" },
-      { src: "/projects/erp/erp-hr.jpg", alt: "HR module: daily attendance with branch-wise late rule" },
-    ],
-  },
-  {
-    slug: "attendance-salary",
-    title: "HR & Payroll Management",
-    summary:
-      "The ERP's HR module: employees, daily attendance and monthly payroll across branches, with printable salary slips.",
-    problem:
-      "Attendance was kept on paper and salaries recalculated by hand each month, with advances and deductions tracked separately — slow, and easy to get wrong.",
-    built:
-      "The HR module inside the Fire Safety Trading ERP (see the ERP project). Employee profiles; daily attendance entered one by one or in bulk from a downloadable template; late, absent, half-day, leave, Sunday and overtime rules controlled from settings; monthly summaries per employee and an attendance report; a payroll sheet with advances, bonuses and deductions and a salary-paid status; and a printable salary slip for each employee and month.",
-    role: "Solo developer",
-    stack: ["Laravel", "PHP", "MySQL", "Blade"],
-    repoUrl: "https://github.com/zohaib298/FST-attendance-and-salary-system",
-    thumbnail: "/projects/erp/erp-hr.jpg",
-    gallery: [
       { src: "/projects/erp/erp-hr.jpg", alt: "HR module: daily attendance with branch-wise late rule" },
     ],
   },
