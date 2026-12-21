@@ -133,6 +133,34 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "sales-pipeline-demo",
+    title: "Sales Pipeline — live demo",
+    summary:
+      "Inquiry → automatic quote with datasheets → one-click send → WhatsApp follow-ups on day 3 and 7 → order.",
+    problem:
+      "Quotes went out late and follow-ups depended on someone remembering, so orders slipped away without anyone noticing.",
+    built:
+      "A clickable version of the sales pipeline in my ERP. Each inquiry gets a quotation generated from its text, the quoted products' datasheets are attached, and it is sent in one click. A simulated clock shows WhatsApp follow-ups going out on their own on day 3 and day 7 until the customer replies; a reply moves the lead to order confirmed, negotiation or lost, and the board, order chance and conversion rate update. Sample leads and a rule-based score; the production version runs on Laravel with real email and WhatsApp.",
+    role: "Solo developer",
+    stack: ["TypeScript", "React", "Next.js"],
+    liveUrl: "/demo/sales-pipeline",
+    thumbnail: "/projects/sales-pipeline.svg",
+  },
+  {
+    slug: "hr-payroll-demo",
+    title: "HR & Payroll — live demo",
+    summary:
+      "Mark a month of attendance, change the rules, and watch payroll and the salary slip recalculate.",
+    problem:
+      "Salaries were worked out by hand from attendance registers, with lates, half days, leave, overtime and advances each handled separately.",
+    built:
+      "A clickable version of the HR module in my ERP. A month-long attendance grid for five sample employees across branches; click a day to mark it present, late, half day, absent or leave. Rules are editable — how many lates count as a day, paid leaves per month, overtime rate and hours per day. Payroll recalculates live with deductions, overtime, bonus and advance recovery, and a salary slip is shown for any employee.",
+    role: "Solo developer",
+    stack: ["TypeScript", "React", "Next.js"],
+    liveUrl: "/demo/hr-payroll",
+    thumbnail: "/projects/hr-payroll.svg",
+  },
+  {
     slug: "mini-erp-demo",
     title: "Mini ERP — live demo",
     summary:
