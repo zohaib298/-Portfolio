@@ -99,7 +99,7 @@ export const projects: Project[] = [
     problem:
       "Three branches were running sales on spreadsheets and separate files — quotations, invoices, stock and payments each lived somewhere else, so no one could see the real position of a customer or a product without asking around.",
     built:
-      "A single Laravel system the sales and operations teams use every day. Sales documents: quotations in three company formats, invoices, cash memos, and incoming and outgoing delivery challans, with PDF output, terms-and-conditions templates and quotations emailed straight to the customer. Inventory and purchasing: products with branch-level and customer-specific pricing, price-change and stock-movement history, and purchase requests that check stock first. Sales tracking: pending-PO follow-up, payment proof uploads, linked documents, and sales by user, product and customer. Field work: daily work reports and survey visits with remarks and attachments. Finance: expenses by category, cash received, bank details, a tax sheet and a project profit report. HR and payroll: employee profiles; daily attendance entered one by one or in bulk from a template; late, absent, half-day, leave, Sunday and overtime rules set per branch; monthly summaries; a payroll sheet with advances, bonuses and deductions; and a printable salary slip for each employee. Admin: role- and branch-scoped access so each branch sees its own data while management sees all three, two-factor login, internal group and private chat, an archive and recycle bin, and Excel exports.",
+      "A single Laravel system the sales and operations teams use every day. Sales documents: quotations in three company formats, invoices, cash memos, and incoming and outgoing delivery challans, with PDF output, terms-and-conditions templates and quotations emailed straight to the customer. Inventory and purchasing: products with branch-level and customer-specific pricing, price-change and stock-movement history, and purchase requests that check stock first. Sales tracking: pending-PO follow-up, payment proof uploads, linked documents, and sales by user, product and customer. Field work: daily work reports and survey visits with remarks and attachments. Finance: expenses by category, cash received, bank details, a tax sheet and a project profit report. HR and payroll: employee profiles; daily attendance entered one by one or in bulk from a template; late, absent, half-day, leave, Sunday and overtime rules set per branch; monthly summaries; a payroll sheet with advances, bonuses and deductions; and a printable salary slip for each employee. Sales pipeline: emailed inquiries become quotations with datasheets and automatic WhatsApp follow-ups (see the Sales Pipeline project). Admin: role- and branch-scoped access so each branch sees its own data while management sees all three, two-factor login, internal group and private chat, an archive and recycle bin, and Excel exports.",
     role: "Solo developer — requirements, schema, backend and UI",
     stack: ["Laravel", "PHP", "MySQL", "Blade", "DomPDF", "Laravel Excel"],
     thumbnail: "/projects/erp/erp-dashboard.jpg",
@@ -111,6 +111,22 @@ export const projects: Project[] = [
       { src: "/projects/erp/erp-sales-report.jpg", alt: "Sales report with invoices, cash memos and payment status by branch" },
       { src: "/projects/erp/erp-inventory.jpg", alt: "Inventory by branch with sorting, date filter and stock balance (products blurred)", width: 1600, height: 992 },
       { src: "/projects/erp/erp-hr.jpg", alt: "HR module: daily attendance with branch-wise late rule" },
+    ],
+  },
+  {
+    slug: "sales-pipeline",
+    title: "Sales Pipeline — inquiry to order, automated",
+    summary:
+      "Every customer inquiry tracked from the first email to a confirmed order, with automatic quotes, datasheets and WhatsApp follow-ups.",
+    problem:
+      "Inquiries arrived by email and website from different cities, and each one had to be read, quoted, sent and then chased by phone. Follow-ups depended on someone remembering, so slow or forgotten replies cost orders.",
+    built:
+      "A pipeline inside the ERP. An inquiry that arrives by email is linked to the pipeline automatically and sorted by city. A quotation is generated from it straight away, the datasheets of the quoted products are attached automatically, and the quote goes out to the customer with one click. The customer's phone number is taken from the inquiry and a WhatsApp follow-up is sent automatically; if the customer does not reply, further follow-ups go out after 3 days and after 7 days. Each salesperson's follow-ups are sent from their own WhatsApp number. The customer's WhatsApp replies show up in the ERP with an estimate of how likely the order is. Inquiries move through stages — needs a quotation, quoted and waiting, order confirmed, lost, product not available — with quotation and conversion rates, date filters and a daily report.",
+    role: "Solo developer — design, backend, automation and UI",
+    stack: ["Laravel", "PHP", "MySQL", "WhatsApp automation", "Email parsing", "LLM API"],
+    thumbnail: "/projects/erp/sales-pipeline.jpg",
+    gallery: [
+      { src: "/projects/erp/sales-pipeline.jpg", alt: "Sales Pipeline: inquiries by city and WhatsApp, stage counts, conversion rate and filters", width: 1600, height: 865 },
     ],
   },
   {
