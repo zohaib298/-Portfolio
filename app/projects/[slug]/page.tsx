@@ -74,11 +74,10 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
             {project.liveUrl && (
               <a
                 href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                {...(/^https?:\/\//.test(project.liveUrl) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                 className="inline-flex items-center gap-2 rounded-full bg-accent-strong px-5 py-2.5 font-semibold text-white transition-transform duration-200 hover:scale-105 hover:shadow-glow-lg active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-base"
               >
-                Live Site <ArrowUpRight className="h-4 w-4" strokeWidth={2} />
+                Open live demo <ArrowUpRight className="h-4 w-4" strokeWidth={2} />
               </a>
             )}
             {project.repoUrl && (

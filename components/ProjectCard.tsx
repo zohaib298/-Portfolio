@@ -10,6 +10,10 @@ import type { Project } from "@/lib/data";
 import { HOVER_SPRING } from "@/lib/motion";
 
 export default function ProjectCard({ project }: { project: Project }) {
+  // Hosted projects open straight away; the rest open their case-study page.
+  const live = project.liveUrl;
+  const external = !!live && /^https?:\/\//.test(live);
+  const mainHref = live || `/projects/${project.slug}`;
   return (
     <motion.div
       whileHover={{ y: -4 }}
@@ -20,7 +24,8 @@ export default function ProjectCard({ project }: { project: Project }) {
       <div className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 shadow-glow-md ring-2 ring-accent/50 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100" />
 
       <Link
-        href={`/projects/${project.slug}`}
+        href={mainHref}
+        {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
         className="relative block focus-visible:outline-none"
       >
         <div className="relative aspect-4/3 overflow-hidden">
@@ -55,15 +60,22 @@ export default function ProjectCard({ project }: { project: Project }) {
         </div>
 
         <div className="flex items-center gap-4 text-sm">
-          {project.liveUrl && (
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+          {live && (
+            <Link
+              href={live}
+              {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               className="relative z-10 inline-flex items-center gap-1.5 font-medium text-ink transition-colors duration-300 hover:text-accent focus-visible:outline-none focus-visible:text-accent"
             >
-              Live <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2} />
-            </a>
+              Open live demo <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2} />
+            </Link>
+          )}
+          {live && (
+            <Link
+              href={`/projects/${project.slug}`}
+              className="relative z-10 inline-flex items-center gap-1.5 font-medium text-muted transition-colors duration-300 hover:text-accent focus-visible:outline-none focus-visible:text-accent"
+            >
+              Details
+            </Link>
           )}
           {project.repoUrl && (
             <a

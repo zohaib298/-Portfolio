@@ -114,4 +114,18 @@ export const projects: Project[] = [
       { src: "/projects/erp/erp-hr.jpg", alt: "HR module: daily attendance with branch-wise late rule" },
     ],
   },
+  {
+    slug: "auto-quote-demo",
+    title: "Auto Quote — live demo",
+    summary:
+      "Paste a customer inquiry and get a priced quotation in milliseconds. Runs in the browser, no login.",
+    problem:
+      "Customers send product lists in their own words — \"DCP 6kg extinguisher - 20 nos\", \"smoke detectors 40 pcs\". Typing each line into a quotation by hand is slow and error-prone.",
+    built:
+      "A public version of the quotation engine from my ERP. It splits the inquiry into lines, reads the quantity in any common format, and matches each line to the catalogue in layers: a cached lookup, then local fuzzy matching that respects sizes and units (6 kg is not 6 litres), and an AI step only for the lines still unmatched. Subtotal, GST and grand total are worked out live. Sample catalogue and invented prices.",
+    role: "Solo developer",
+    stack: ["TypeScript", "React", "Next.js", "Fuzzy matching"],
+    liveUrl: "/demo/auto-quote",
+    thumbnail: "/projects/auto-quote.svg",
+  },
 ];
