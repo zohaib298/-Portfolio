@@ -136,18 +136,19 @@ export const projects: Project[] = [
     slug: "clinic-finder",
     title: "Clinic Finder Pakistan — live",
     summary:
-      "Find a hospital or clinic in five Pakistani cities by name, department or distance — searchable in Roman Urdu too.",
+      "Asks your location and what you need a hospital for, then lists the nearest ones — five Pakistani cities, Roman Urdu search.",
     problem:
       "When someone needs a heart, eye or children's hospital, they usually ask around or scroll through maps one place at a time. There is no quick way to see what is close, what has 24/7 emergency, and how to get there.",
     built:
-      "A Laravel app with 1,336 hospitals and clinics in Islamabad, Rawalpindi, Lahore, Karachi and Peshawar, imported from OpenStreetMap. Search understands everyday words as well as names — \"dil\", \"aankh ka doctor\", \"bachon ka hospital\", \"daant\" — and maps them to departments. \"Nearest to me\" uses the browser's location to sort by distance in kilometres. Results show on a Leaflet map with emergency departments marked; filters for city, department, hospital or clinic, and 24/7 emergency. Each place has directions, click-to-call and its five nearest alternatives. An admin panel (Laravel auth) adds, edits and removes places, with the location set by clicking the map, and a rate-limited public JSON API serves the same search. Covered by feature tests; an emergency banner with 1122 and 115 is on every page.",
+      "A Laravel app with 1,336 hospitals and clinics in Islamabad, Rawalpindi, Lahore, Karachi and Peshawar, imported from OpenStreetMap. On opening, the site asks for the visitor's location, then "What do you need a hospital for?" (aap ko kis marz ke liye hospital chahiye?) — type it or pick a department, and matching hospitals are listed nearest first; if location is blocked it asks for the city, and if the illness isn't recognised it shows the nearest hospitals. Search understands everyday words as well as names — \"dil\", \"aankh ka doctor\", \"bachon ka hospital\", \"daant\" — and maps them to departments. \"Nearest to me\" uses the browser's location to sort by distance in kilometres. Results show on a Leaflet map with emergency departments marked; filters for city, department, hospital or clinic, and 24/7 emergency. Each place has directions, click-to-call and its five nearest alternatives. An admin panel (Laravel auth) adds, edits and removes places, with the location set by clicking the map, and a rate-limited public JSON API serves the same search. Covered by feature tests; an emergency banner with 1122 and 115 is on every page.",
     role: "Solo developer — data import, backend, UI and deployment",
     stack: ["Laravel", "PHP", "SQLite", "Blade", "Tailwind CSS", "Leaflet", "OpenStreetMap", "PHPUnit"],
     liveUrl: "https://clinic-finder-pk.vercel.app",
     repoUrl: "https://github.com/zohaib298/clinic-finder",
     thumbnail: "/projects/clinic-finder-home.jpg",
     gallery: [
-      { src: "/projects/clinic-finder-home.jpg", alt: "Search for \"dil\" in Lahore: heart hospitals listed beside a map", width: 1600, height: 1000 },
+      { src: "/projects/clinic-finder-welcome.jpg", alt: "Welcome question after location is allowed: what do you need a hospital for?", width: 1600, height: 1000 },
+      { src: "/projects/clinic-finder-home.jpg", alt: "Heart hospitals in Lahore listed nearest first, with distance in km", width: 1600, height: 1000 },
       { src: "/projects/clinic-finder-detail.jpg", alt: "Hospital page with directions, map and the five nearest alternatives", width: 1600, height: 1000 },
     ],
   },
