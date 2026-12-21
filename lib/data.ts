@@ -115,6 +115,20 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "mini-erp-demo",
+    title: "Mini ERP — live demo",
+    summary:
+      "Quotation → invoice → delivery challan → payment, with stock that moves. Click through it, no login.",
+    problem:
+      "An ERP is hard to show in an interview: the real one holds a company's customers and prices, so it cannot be opened to the public.",
+    built:
+      "A clickable version of the ERP's main flow with sample data. Create a quotation, convert it to an invoice, issue a delivery challan that reduces stock (and refuses if there is not enough), and mark the payment received. Dashboard figures — invoiced sales, pending payments, open quotations and low-stock items — update live. Runs in the browser and resets on reload.",
+    role: "Solo developer",
+    stack: ["TypeScript", "React", "Next.js"],
+    liveUrl: "/demo/mini-erp",
+    thumbnail: "/projects/fire-safety-erp.svg",
+  },
+  {
     slug: "auto-quote-demo",
     title: "Auto Quote — live demo",
     summary:
