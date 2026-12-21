@@ -132,4 +132,23 @@ export const projects: Project[] = [
       { src: "/projects/stock-register-items.jpg", alt: "Items with SKU, bin location and live stock", width: 1600, height: 1000 },
     ],
   },
+  {
+    slug: "clinic-finder",
+    title: "Clinic Finder Pakistan — live",
+    summary:
+      "Find a hospital or clinic in five Pakistani cities by name, department or distance — searchable in Roman Urdu too.",
+    problem:
+      "When someone needs a heart, eye or children's hospital, they usually ask around or scroll through maps one place at a time. There is no quick way to see what is close, what has 24/7 emergency, and how to get there.",
+    built:
+      "A Laravel app with 1,336 hospitals and clinics in Islamabad, Rawalpindi, Lahore, Karachi and Peshawar, imported from OpenStreetMap. Search understands everyday words as well as names — \"dil\", \"aankh ka doctor\", \"bachon ka hospital\", \"daant\" — and maps them to departments. \"Nearest to me\" uses the browser's location to sort by distance in kilometres. Results show on a Leaflet map with emergency departments marked; filters for city, department, hospital or clinic, and 24/7 emergency. Each place has directions, click-to-call and its five nearest alternatives. An admin panel (Laravel auth) adds, edits and removes places, with the location set by clicking the map, and a rate-limited public JSON API serves the same search. Covered by feature tests; an emergency banner with 1122 and 115 is on every page.",
+    role: "Solo developer — data import, backend, UI and deployment",
+    stack: ["Laravel", "PHP", "SQLite", "Blade", "Tailwind CSS", "Leaflet", "OpenStreetMap", "PHPUnit"],
+    liveUrl: "https://clinic-finder-pk.vercel.app",
+    repoUrl: "https://github.com/zohaib298/clinic-finder",
+    thumbnail: "/projects/clinic-finder-home.jpg",
+    gallery: [
+      { src: "/projects/clinic-finder-home.jpg", alt: "Search for \"dil\" in Lahore: heart hospitals listed beside a map", width: 1600, height: 1000 },
+      { src: "/projects/clinic-finder-detail.jpg", alt: "Hospital page with directions, map and the five nearest alternatives", width: 1600, height: 1000 },
+    ],
+  },
 ];
