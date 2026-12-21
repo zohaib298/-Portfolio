@@ -87,7 +87,7 @@ export type Project = {
   /** Path under /public, e.g. "/projects/my-project.jpg". */
   thumbnail: string;
   /** Extra screenshots shown on the project page. */
-  gallery?: { src: string; alt: string }[];
+  gallery?: { src: string; alt: string; width?: number; height?: number }[];
 };
 
 export const projects: Project[] = [
@@ -106,7 +106,10 @@ export const projects: Project[] = [
     gallery: [
       { src: "/projects/erp/erp-dashboard.jpg", alt: "ERP dashboard with branch filter and monthly sales, expense and profit cards" },
       { src: "/projects/erp/erp-quote.jpg", alt: "Create Quote screen with product lines and Quick Add from a pasted inquiry" },
+      { src: "/projects/erp/erp-quotation-pdf.jpg", alt: "Generated quotation PDF with lots, GST and terms (customer and product details blurred)", width: 1198, height: 1308 },
+      { src: "/projects/erp/erp-invoice-pdf.jpg", alt: "Generated invoice with customer, PO and delivery challan references (details blurred)", width: 1168, height: 646 },
       { src: "/projects/erp/erp-sales-report.jpg", alt: "Sales report with invoices, cash memos and payment status by branch" },
+      { src: "/projects/erp/erp-inventory.jpg", alt: "Inventory by branch with sorting, date filter and stock balance (products blurred)", width: 1600, height: 992 },
       { src: "/projects/erp/erp-hr.jpg", alt: "HR module: daily attendance with branch-wise late rule" },
     ],
   },

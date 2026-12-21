@@ -108,20 +108,20 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
             <p className="mt-2 text-xs text-muted">
               Real screens from the system in use. Business figures are blurred.
             </p>
-            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="mt-4 columns-1 gap-4 sm:columns-2">
               {project.gallery.map((shot) => (
                 <a
                   key={shot.src}
                   href={shot.src}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group block overflow-hidden rounded-xl ring-1 ring-line transition-shadow duration-300 hover:ring-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
+                  className="group mb-4 block break-inside-avoid overflow-hidden rounded-xl ring-1 ring-line transition-shadow duration-300 hover:ring-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
                 >
                   <Image
                     src={shot.src}
                     alt={shot.alt}
-                    width={1600}
-                    height={830}
+                    width={shot.width ?? 1600}
+                    height={shot.height ?? 830}
                     sizes="(min-width: 640px) 50vw, 100vw"
                     className="h-auto w-full transition-transform duration-300 group-hover:scale-[1.02]"
                   />
