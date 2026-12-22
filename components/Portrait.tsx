@@ -9,7 +9,6 @@ import {
   useTransform,
 } from "motion/react";
 import Image from "next/image";
-import { DURATION, EASE, fadeIn, scaleIn, withReducedMotion } from "@/lib/motion";
 
 export default function Portrait() {
   const reduced = useReducedMotion();
@@ -30,17 +29,9 @@ export default function Portrait() {
     return () => window.removeEventListener("mousemove", handleMove);
   }, [reduced, mouseX, mouseY]);
 
-  const photoVariants = withReducedMotion(!!reduced, scaleIn);
-  const glowVariants = withReducedMotion(!!reduced, fadeIn);
-
   return (
     <motion.div style={reduced ? undefined : { x, y }} className="group relative">
-      <motion.div
-        initial="hidden"
-        animate="visible"
-        variants={photoVariants}
-        className="motion-fallback relative overflow-hidden rounded-3xl"
-      >
+      <div className="relative overflow-hidden rounded-3xl">
         <Image
           src="/profile.jpeg"
           alt="Zohaib Mustafa"
@@ -49,14 +40,9 @@ export default function Portrait() {
           priority
           className="h-auto w-full object-cover"
         />
-      </motion.div>
-      {/* Accent ring/glow, faded in slightly after the photo settles — opacity only. */}
-      <motion.div
-        initial="hidden"
-        animate="visible"
-        variants={glowVariants}
-        transition={{ delay: reduced ? 0 : DURATION.slow * 0.7, ease: EASE }}
-        className="motion-fallback pointer-events-none absolute inset-0 rounded-3xl ring-1 ring-accent/30 shadow-glow-md transition-shadow duration-300 group-hover:shadow-glow-lg group-hover:ring-accent/60"
+      </div>
+      <div
+        className="pointer-events-none absolute inset-0 rounded-3xl ring-1 ring-accent/30 shadow-glow-md transition-shadow duration-300 group-hover:shadow-glow-lg group-hover:ring-accent/60"
       />
     </motion.div>
   );
