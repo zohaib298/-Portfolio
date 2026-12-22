@@ -152,4 +152,25 @@ export const projects: Project[] = [
       { src: "/projects/clinic-finder-v2-detail.jpg", alt: "Hospital page with directions, map and the five nearest alternatives", width: 1600, height: 1000 },
     ],
   },
+  {
+    slug: "blood-donor-finder",
+    title: "Blood Donor Finder — live demo",
+    summary:
+      "Choose a blood group and area, see which donors nearby can give today, ask them, and watch the answers come in.",
+    problem:
+      "In Pakistan, families often look for blood by forwarding messages on WhatsApp. They don't know which groups are compatible, who lives nearby, or who gave too recently to give again, and donors' phone numbers end up in public groups.",
+    built:
+      "A Laravel app for five cities. Pick a blood group and a neighbourhood and it lists donors who can give today: same group first, then other groups with compatible red cells, nearest first, leaving out anyone who gave in the last 12 weeks. A request asks up to three donors per bag; their answers appear on the page as they arrive, and the family confirms people until every bag is covered. Donors make a card, see which requests nearby they can help, offer to come, and record a donation, which starts their rest period. Lists never show a phone number, and \"Use my location\" works out the neighbourhood on the phone, so the exact position is never sent. The public demo uses invented donors and simulated answers, says so on every page, and gives the Red Crescent helpline for real needs. Tests cover the full compatibility table, rest periods and the request flow.",
+    role: "Solo developer — design, backend, UI, tests and deployment",
+    stack: ["Laravel", "PHP", "SQLite", "Blade", "Tailwind CSS", "JavaScript", "PHPUnit"],
+    liveUrl: "https://blood-donor-finder-pk.vercel.app",
+    repoUrl: "https://github.com/zohaib298/blood-donor-finder",
+    thumbnail: "/projects/blood-donor-home.jpg",
+    gallery: [
+      { src: "/projects/blood-donor-home.jpg", alt: "Home page: eight blood groups shown as blood bag labels", width: 1600, height: 1000 },
+      { src: "/projects/blood-donor-donors.jpg", alt: "B positive donors near Gulberg, Lahore, grouped by distance", width: 1600, height: 1000 },
+      { src: "/projects/blood-donor-request.jpg", alt: "A request with one of two bags covered and donors' answers arriving", width: 1600, height: 1000 },
+      { src: "/projects/blood-donor-card.jpg", alt: "Donor card beside the nearby requests this donor can help", width: 1600, height: 1000 },
+    ],
+  },
 ];
