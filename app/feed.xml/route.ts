@@ -1,8 +1,6 @@
 import { getAllPosts } from "@/lib/blog";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 
-// TODO: replace with your real production domain once you have one.
-const SITE_URL = "https://zohaibmustafa.dev";
-const SITE_NAME = "Zohaib Mustafa";
 
 function escapeXml(value: string): string {
   return value

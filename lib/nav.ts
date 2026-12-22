@@ -1,4 +1,4 @@
-import { Home, User, FolderKanban, FileText, Mail, type LucideIcon } from "lucide-react";
+import { Home, User, FolderKanban, Briefcase, Mail, type LucideIcon } from "lucide-react";
 
 export type DockItem = {
   label: string;
@@ -8,8 +8,8 @@ export type DockItem = {
 
 export const dockItems: DockItem[] = [
   { label: "Home", href: "#home", icon: Home },
-  { label: "About", href: "#about", icon: User },
   { label: "Projects", href: "#projects", icon: FolderKanban },
-  { label: "Resume", href: "#resume", icon: FileText },
+  { label: "Experience", href: "#experience", icon: Briefcase },
+  { label: "About", href: "#about", icon: User },
   { label: "Contact", href: "#contact", icon: Mail },
 ];

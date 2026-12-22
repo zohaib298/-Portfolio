@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Zohaib Mustafa — AI Automation & Software Developer";
+export const alt = "Zohaib Mustafa: Laravel Developer, ERP & Business Automation";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -24,20 +24,18 @@ export default function Image() {
         <div
           style={{
             fontSize: 28,
-            letterSpacing: 6,
-            textTransform: "uppercase",
             color: "#9CA3AF",
             marginBottom: 24,
           }}
         >
-          AI Automation & Software Developer
+          Laravel Developer, ERP &amp; Business Automation
         </div>
         <div style={{ display: "flex", fontSize: 88, fontWeight: 700, color: "#ffffff" }}>
           Zohaib
           <span style={{ color: "#9CA3AF", marginLeft: 20 }}>Mustafa.</span>
         </div>
         <div style={{ display: "flex", fontSize: 34, color: "#E8432B", marginTop: 28 }}>
-          Transforming Ideas Into Digital Reality
+          I build the software businesses run on
         </div>
       </div>
     ),

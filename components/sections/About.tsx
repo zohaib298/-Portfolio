@@ -1,56 +1,37 @@
 import { Reveal } from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
+import { skillGroups } from "@/lib/data";
 
 export default function About() {
   return (
-    <section id="about" className="relative mx-auto max-w-7xl scroll-mt-24 px-6 py-24 md:px-12 lg:px-20">
-      <Reveal className="max-w-2xl">
-        <SectionHeading eyebrow="About Me" title="A little about how I work" number="01" />
+    <section id="about" className="relative mx-auto max-w-7xl scroll-mt-24 px-6 py-16 md:px-12 md:py-20 lg:px-20">
+      <Reveal>
+        <SectionHeading eyebrow="About" title="How I work, and with what" number="03" />
 
-        <div className="mt-8 flex flex-col gap-8">
-          <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wide text-ink">Bio</h3>
-            <p className="mt-2 max-w-prose text-base leading-relaxed text-muted">
-              I build and run a production ERP for a fire safety trading
-              business, and the automations around it — n8n workflows and AI
-              agents that take over the repetitive work. Alongside that I build
-              websites and Chrome extensions. Because I handle operations in the
-              same business, I see where the real friction is before I write
-              anything.
+        <div className="mt-12 grid grid-cols-1 gap-x-16 gap-y-12 lg:grid-cols-2">
+          <div className="flex max-w-prose flex-col gap-5 text-base leading-relaxed text-muted">
+            <p>
+              I start with the person doing the job by hand. Because I handle operations in the same
+              business my software serves, I can watch where time is lost, build a fix, and see whether people really use it.
+            </p>
+            <p>
+              I use Claude Code every day to build and debug. I decide what to build, check the
+              result, and stay responsible for it once it is live.
+            </p>
+            <p>
+              I am looking for a developer or automation role in Pakistan, in the Gulf or remote,
+              ideally somewhere that wants manual work turned into working software.
             </p>
           </div>
 
-          <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wide text-ink">
-              Currently working on
-            </h3>
-            <p className="mt-2 max-w-prose text-base leading-relaxed text-muted">
-              Extending Auto Quote, the engine that turns a raw customer inquiry
-              into a finished quotation, and adding AI agents to the ERP that
-              handle email and inventory without anyone touching them.
-            </p>
-          </div>
-
-          <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wide text-ink">
-              What I&apos;m looking for
-            </h3>
-            <p className="mt-2 max-w-prose text-base leading-relaxed text-muted">
-              A developer or automation role in Rawalpindi or Islamabad where I
-              can own real problems end to end — ideally somewhere that wants
-              manual processes turned into working software.
-            </p>
-          </div>
-        </div>
-
-        <div id="resume" className="mt-8">
-          <a
-            href="/resume.pdf"
-            download
-            className="inline-flex items-center gap-2 rounded-full border border-line-strong px-6 py-3 text-sm font-medium text-ink transition-colors duration-300 hover:border-accent hover:text-accent active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
-          >
-            Download Resume
-          </a>
+          <dl className="flex flex-col divide-y divide-line border-y border-line">
+            {skillGroups.map(({ label, skills }) => (
+              <div key={label} className="grid grid-cols-1 gap-x-6 gap-y-2 py-4 sm:grid-cols-[9.5rem_1fr]">
+                <dt className="font-semibold text-ink">{label}</dt>
+                <dd className="text-base leading-relaxed text-muted">{skills.join(", ")}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </Reveal>
     </section>

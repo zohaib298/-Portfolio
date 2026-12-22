@@ -24,19 +24,22 @@ export async function generateMetadata({
     return {};
   }
 
+  // Share previews cannot show an SVG cover, so those use the site's own image.
+  const shareImage = project.thumbnail.endsWith(".svg") ? "/opengraph-image" : project.thumbnail;
+
   return {
     title: project.title,
     description: project.summary,
     openGraph: {
       title: project.title,
       description: project.summary,
-      images: [project.thumbnail],
+      images: [shareImage],
     },
     twitter: {
       card: "summary_large_image",
       title: project.title,
       description: project.summary,
-      images: [project.thumbnail],
+      images: [shareImage],
     },
   };
 }
@@ -48,6 +51,8 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
   if (!project) {
     notFound();
   }
+
+  const next = projects[(projects.indexOf(project) + 1) % projects.length];
 
   return (
     <>
@@ -93,43 +98,11 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           </div>
         </Reveal>
 
-        <Reveal delay={0.1} className="relative mt-10 aspect-video overflow-hidden rounded-2xl ring-1 ring-line">
+        <Reveal delay={0.1} className="relative mt-10 aspect-16/10 overflow-hidden rounded-2xl ring-1 ring-line">
           <ViewTransition name={`project-thumb-${project.slug}`}>
             <Image src={project.thumbnail} alt={project.title} fill className="object-cover" priority />
           </ViewTransition>
         </Reveal>
-
-        {project.gallery && project.gallery.length > 0 && (
-          <Reveal delay={0.12} className="mt-10">
-            <h2 className="text-sm font-semibold uppercase tracking-wide text-accent">
-              Screenshots
-            </h2>
-            <p className="mt-2 text-xs text-muted">
-              Real screens from the system in use. Business figures are blurred.
-            </p>
-            <div className="mt-4 columns-1 gap-4 sm:columns-2">
-              {project.gallery.map((shot) => (
-                <a
-                  key={shot.src}
-                  href={shot.src}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group mb-4 block break-inside-avoid overflow-hidden rounded-xl ring-1 ring-line transition-shadow duration-300 hover:ring-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
-                >
-                  <Image
-                    src={shot.src}
-                    alt={shot.alt}
-                    width={shot.width ?? 1600}
-                    height={shot.height ?? 830}
-                    sizes="(min-width: 640px) 50vw, 100vw"
-                    className="h-auto w-full transition-transform duration-300 group-hover:scale-[1.02]"
-                  />
-                  <span className="block px-3 py-2 text-xs text-muted">{shot.alt}</span>
-                </a>
-              ))}
-            </div>
-          </Reveal>
-        )}
 
         <Reveal delay={0.15} className="mt-12 grid grid-cols-1 gap-10 md:grid-cols-3">
           <div className="md:col-span-2 flex flex-col gap-8">
@@ -148,6 +121,14 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
               <p className="mt-3 max-w-prose text-base leading-relaxed text-muted">
                 {project.built}
               </p>
+              <dl className="mt-6 flex flex-col gap-5">
+                {project.highlights.map(({ title, text }) => (
+                  <div key={title} className="border-l-2 border-accent/60 pl-4">
+                    <dt className="font-semibold text-ink">{title}</dt>
+                    <dd className="mt-1 max-w-prose text-base leading-relaxed text-muted">{text}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
           </div>
 
@@ -175,6 +156,53 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
             </div>
           </div>
         </Reveal>
+
+        {project.gallery && project.gallery.length > 0 && (
+          <Reveal delay={0.12} className="mt-14">
+            <h2 className="text-sm font-semibold uppercase tracking-wide text-accent">
+              Screenshots
+            </h2>
+            <p className="mt-2 text-xs text-muted">
+              {project.shotsNote}
+            </p>
+            <div className="mt-4 columns-1 gap-4 sm:columns-2">
+              {project.gallery.map((shot) => (
+                <a
+                  key={shot.src}
+                  href={shot.src}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group mb-4 block break-inside-avoid overflow-hidden rounded-xl ring-1 ring-line transition-shadow duration-300 hover:ring-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
+                >
+                  <Image
+                    src={shot.src}
+                    alt={shot.alt}
+                    width={shot.width ?? 1600}
+                    height={shot.height ?? 830}
+                    sizes="(min-width: 640px) 50vw, 100vw"
+                    className="h-auto w-full transition-transform duration-300 group-hover:scale-[1.02]"
+                  />
+                  <span className="block px-3 py-2 text-xs text-muted">{shot.alt}</span>
+                </a>
+              ))}
+            </div>
+          </Reveal>
+        )}
+
+        <nav aria-label="Next project" className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-8">
+          <Link
+            href={`/projects/${next.slug}`}
+            className="group inline-flex items-center gap-3 text-lg font-semibold text-ink transition-colors duration-300 hover:text-accent focus-visible:outline-none focus-visible:text-accent"
+          >
+            <span className="font-normal text-muted">Next project</span> {next.title}
+          </Link>
+          <Link
+            href="/#contact"
+            className="inline-flex items-center rounded-full border border-line-strong px-5 py-2.5 text-sm font-medium text-ink transition-colors duration-300 hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70"
+          >
+            Contact me
+          </Link>
+        </nav>
       </main>
 
       <Footer />

@@ -1,44 +1,16 @@
 import type { ComponentType } from "react";
 import { Mail } from "lucide-react";
-import {
-  SiN8N,
-  SiAnthropic,
-  SiLaravel,
-  SiPhp,
-  SiMysql,
-  SiJavascript,
-  SiTypescript,
-  SiReact,
-  SiNextdotjs,
-  SiNodedotjs,
-  SiGooglechrome,
-  SiTailwindcss,
-  SiGit,
-  SiGithub,
-  SiInstagram,
-} from "react-icons/si";
+import { SiGithub, SiInstagram } from "react-icons/si";
+import { FaLinkedinIn } from "react-icons/fa6";
+import { EMAIL } from "@/lib/site";
 
 type Icon = ComponentType<{ className?: string }>;
 
-export type Skill = {
-  label: string;
-  icon: Icon;
-};
-
-export const skills: Skill[] = [
-  { label: "n8n", icon: SiN8N },
-  { label: "AI agents", icon: SiAnthropic },
-  { label: "Laravel", icon: SiLaravel },
-  { label: "PHP", icon: SiPhp },
-  { label: "MySQL", icon: SiMysql },
-  { label: "JavaScript", icon: SiJavascript },
-  { label: "TypeScript", icon: SiTypescript },
-  { label: "React", icon: SiReact },
-  { label: "Next.js", icon: SiNextdotjs },
-  { label: "Node.js", icon: SiNodedotjs },
-  { label: "Chrome extensions", icon: SiGooglechrome },
-  { label: "Tailwind CSS", icon: SiTailwindcss },
-  { label: "Git", icon: SiGit },
+export const skillGroups: { label: string; skills: string[] }[] = [
+  { label: "Back end", skills: ["Laravel", "PHP", "SQL"] },
+  { label: "Front end", skills: ["HTML", "CSS", "JavaScript", "Tailwind CSS"] },
+  { label: "AI and automation", skills: ["Claude", "Claude Code", "n8n"] },
+  { label: "Also used", skills: ["React", "Next.js", "Node.js", "TypeScript", "Chrome extensions", "Git"] },
 ];
 
 export type SocialItem = {
@@ -51,7 +23,7 @@ export type SocialItem = {
 export const socialItems: SocialItem[] = [
   {
     label: "Email",
-    href: "mailto:zohaibmustafa200@gmail.com",
+    href: `mailto:${EMAIL}`,
     icon: Mail,
     external: false,
   },
@@ -59,6 +31,12 @@ export const socialItems: SocialItem[] = [
     label: "GitHub",
     href: "https://github.com/zohaib298",
     icon: SiGithub,
+    external: true,
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/zohaib-mustafa-328b0a374",
+    icon: FaLinkedinIn,
     external: true,
   },
   {
@@ -77,8 +55,12 @@ export type Project = {
   summary: string;
   /** What problem this project solves. */
   problem: string;
-  /** What you actually built. */
+  /** What you actually built, in two or three sentences. */
   built: string;
+  /** The parts worth talking about in an interview. */
+  highlights: { title: string; text: string }[];
+  /** Shown above the screenshots. */
+  shotsNote: string;
   /** Your role on the project (e.g. "Solo full-stack developer"). */
   role: string;
   stack: string[];
@@ -99,10 +81,20 @@ export const projects: Project[] = [
     problem:
       "Three branches were running sales on spreadsheets and separate files — quotations, invoices, stock and payments each lived somewhere else, so no one could see the real position of a customer or a product without asking around.",
     built:
-      "A single Laravel system the sales and operations teams use every day. Sales documents: quotations in three company formats, invoices, cash memos, and incoming and outgoing delivery challans, with PDF output, terms-and-conditions templates and quotations emailed straight to the customer. Quick Add: paste a customer inquiry as text, an image, a PDF or an Excel sheet and its product lines are matched to the catalogue — a cached lookup first, then fuzzy matching, then an LLM only for the lines still unmatched, with at most one AI call per inquiry. Inventory and purchasing: products with branch-level and customer-specific pricing, price-change and stock-movement history, and purchase requests that check stock first. Sales tracking: pending-PO follow-up, payment proof uploads, linked documents, and sales by user, product and customer. Field work: daily work reports and survey visits with remarks and attachments. Finance: expenses by category, cash received, bank details, a tax sheet and a project profit report. HR and payroll: employee profiles; daily attendance entered one by one or in bulk from a template; late, absent, half-day, leave, Sunday and overtime rules set per branch; monthly summaries; a payroll sheet with advances, bonuses and deductions; and a printable salary slip for each employee. Sales pipeline: an inquiry that arrives by email is linked in automatically and sorted by city; a quotation is generated from it with the quoted products' datasheets attached, and sent with one click. A WhatsApp follow-up goes to the number in the inquiry automatically, then again after 3 and 7 days if there is no reply, each from the salesperson's own number. The customer's WhatsApp replies appear in the ERP with an estimate of how likely the order is, and every inquiry is tracked through its stages with quotation and conversion rates and a daily report. Admin: role- and branch-scoped access so each branch sees its own data while management sees all three, two-factor login, internal group and private chat, an archive and recycle bin, and Excel exports.",
+      "One Laravel system that the sales and operations teams use every day. It covers a sale from the first inquiry to the invoice, together with stock, purchasing, expenses, attendance and payroll.",
+    highlights: [
+      { title: "Quick Add", text: "Paste an inquiry as text, an image, a PDF or an Excel sheet and its product lines are matched to the catalogue. It tries a cached lookup first, then fuzzy matching, and uses AI only for lines still unmatched, with at most one AI call per inquiry." },
+      { title: "Sales pipeline", text: "Inquiries that arrive by email are linked in automatically. A quotation is generated with the product datasheets attached and sent in one click. WhatsApp follow-ups go out automatically, then again after 3 and 7 days without a reply." },
+      { title: "Sales documents", text: "Quotations in three company formats, invoices, cash memos and delivery challans, with PDF output and emailing straight to the customer." },
+      { title: "Inventory and purchasing", text: "Branch-level and customer-specific prices, price and stock-movement history, and purchase requests that check stock first." },
+      { title: "HR and payroll", text: "Daily attendance one by one or in bulk, late, leave and overtime rules per branch, advances and deductions, and a printable salary slip for each employee." },
+      { title: "Finance and reports", text: "Expenses, cash received, a tax sheet, project profit, and sales by user, product and customer." },
+      { title: "Access control", text: "Each branch sees its own data while management sees all three. Two-factor login, an archive and recycle bin, and Excel exports." },
+    ],
+    shotsNote: "Real screens from the system in use. Business figures, customers and products are blurred.",
     role: "Solo developer — requirements, schema, backend and UI",
     stack: ["Laravel", "PHP", "MySQL", "Blade", "DomPDF", "Laravel Excel", "WhatsApp automation", "LLM API"],
-    thumbnail: "/projects/erp-cover.svg",
+    thumbnail: "/projects/erp-cover-wide.svg",
     gallery: [
       { src: "/projects/erp/erp-dashboard.jpg", alt: "ERP dashboard with branch filter and monthly sales, expense and profit cards" },
       { src: "/projects/erp/sales-pipeline.jpg", alt: "Sales Pipeline: inquiries by city and WhatsApp, stage counts, conversion rate and filters", width: 1600, height: 865 },
@@ -116,13 +108,20 @@ export const projects: Project[] = [
   },
   {
     slug: "stock-register",
-    title: "Stock Register — live demo",
+    title: "Stock Register",
     summary:
       "Warehouse inventory: stock in and out, bins and racks, low-stock alerts and reports. Opens straight into the dashboard.",
     problem:
       "A warehouse needs to know that what the register says is what is on the rack — every bolt, roll and pipe — and who moved it, when.",
     built:
-      "A full-stack inventory system. Items with SKU and barcode, zones, racks and bins; goods received and goods issued against suppliers and customers; stock adjustments with reasons; current stock kept by database triggers rather than app code; low-stock and out-of-stock alerts; a 14-day movement chart, top movers, stock value and movement reports; users with roles and per-page access, and an audit log. The public demo runs the same code on an in-memory Postgres seeded with sample data, so it opens without a login and resets itself.",
+      "A full-stack inventory system for a warehouse. The public demo runs the same code on an in-memory Postgres filled with sample data, so it opens without a login and resets itself.",
+    highlights: [
+      { title: "Every item has a place", text: "Items have a SKU, a barcode, and a zone, rack and bin." },
+      { title: "Stock you can trust", text: "Goods received, goods issued and adjustments with reasons. Database triggers keep the current stock, not app code." },
+      { title: "Alerts and reports", text: "Low-stock and out-of-stock alerts, a 14-day movement chart, top movers, stock value and movement reports." },
+      { title: "Who did what", text: "Users with roles and per-page access, and an audit log." },
+    ],
+    shotsNote: "Screens from the live demo, with sample data.",
     role: "Solo developer — database, API and front end",
     stack: ["Node.js", "Express", "PostgreSQL", "React", "Tailwind CSS"],
     liveUrl: "https://stock-register-demo.vercel.app",
@@ -134,13 +133,21 @@ export const projects: Project[] = [
   },
   {
     slug: "clinic-finder",
-    title: "Clinic Finder Pakistan — live",
+    title: "Clinic Finder",
     summary:
-      "Asks your location and what you need a hospital for, then lists the nearest ones — five Pakistani cities, Roman Urdu search.",
+      "Asks your location and what you need a hospital for, then lists the nearest ones. Covers five Pakistani cities and understands Roman Urdu.",
     problem:
       "When someone needs a heart, eye or children's hospital, they usually ask around or scroll through maps one place at a time. There is no quick way to see what is close, what has an emergency department, and how to get there.",
     built:
-      "A Laravel app with 1,336 hospitals and clinics in Islamabad, Rawalpindi, Lahore, Karachi and Peshawar, imported from OpenStreetMap. On opening, the site asks for the visitor's location, then \"What do you need a hospital for?\" (aap ko kis marz ke liye hospital chahiye?) — type it or pick a department, and matching hospitals are listed nearest first; if location is blocked it asks for the city, and if the illness isn't recognised it shows the nearest general hospitals. Search understands everyday words as well as names — \"dil\", \"aankh ka doctor\", \"bachon ka hospital\", \"daant\" — and maps them to departments. \"Nearest to me\" uses the browser's location to sort by distance in kilometres. The nearest place is set like a road sign, with its distance and an arrow in its real direction; the rest are numbered to match pins on a Leaflet map. Urgent words such as \"chest pain\" or \"accident\" put a Call 1122 button above the results. Filters for city, department, hospital or clinic, and places marked with an emergency department. Each place has directions, click-to-call and its five nearest alternatives. An admin panel (Laravel auth) adds, edits and removes places, with the location set by clicking the map, and a rate-limited public JSON API serves the same search. Covered by feature tests; an emergency banner with 1122 and 115 is on every page.",
+      "A Laravel app with 1,336 hospitals and clinics in Islamabad, Rawalpindi, Lahore, Karachi and Peshawar, imported from OpenStreetMap. It asks where you are and what you need a hospital for, then lists the matching places nearest first.",
+    highlights: [
+      { title: "Understands everyday words", text: "\"dil\", \"aankh ka doctor\", \"bachon ka hospital\" and \"daant\" all lead to the right department." },
+      { title: "Nearest first, with a direction", text: "The closest place is shown like a road sign, with its distance and an arrow pointing the way. The rest are numbered to match pins on the map." },
+      { title: "Emergencies", text: "Words such as \"chest pain\" or \"accident\" put a Call 1122 button above the results." },
+      { title: "Ready to act on", text: "Each place has directions, click-to-call and its five nearest alternatives." },
+      { title: "Admin panel and API", text: "Places are added and edited by clicking the map, and a rate-limited public JSON API serves the same search. Covered by feature tests." },
+    ],
+    shotsNote: "Screens from the live site.",
     role: "Solo developer — data import, backend, UI and deployment",
     stack: ["Laravel", "PHP", "SQLite", "Blade", "Tailwind CSS", "Leaflet", "OpenStreetMap", "PHPUnit"],
     liveUrl: "https://clinic-finder-pk.vercel.app",
@@ -154,13 +161,21 @@ export const projects: Project[] = [
   },
   {
     slug: "blood-donor-finder",
-    title: "Blood Donor Finder — live demo",
+    title: "Blood Donor Finder",
     summary:
       "Paste a WhatsApp blood appeal and the form fills itself. The app asks the best-matched donors nearby and widens the search until every bag is covered.",
     problem:
       "In Pakistan, families often look for blood by forwarding messages on WhatsApp. They don't know which groups are compatible, who lives nearby, or who gave too recently to give again, and donors' phone numbers end up in public groups.",
     built:
-      "A Laravel app for five cities. It reads the WhatsApp messages families already forward and fills in the blood group, bags, hospital and time. Donors are ranked by distance, blood group and how often they answer, leaving out incompatible groups and anyone who gave in the last 12 weeks. A request starts within 5 km and widens to 12 and then 40 km only if too few people say yes, with answers arriving live on the page and on a map. A dashboard shows which blood groups are running short in each region and how many donors finish their rest each week. Donors get a card with nearby requests, a rest timer and a calendar reminder, and there is a JSON API with documentation. Families can also write to one donor directly; WhatsApp and call buttons appear only after that donor agrees, so lists never show a phone number. \"Use my location\" works out the neighbourhood on the phone, so the exact position is never sent. The public demo uses invented donors and simulated answers, says so on every page, and gives the Red Crescent helpline for real needs. 40 automated tests.",
+      "A Laravel app for five cities. The public demo uses invented donors and simulated answers, says so on every page, and gives the Red Crescent helpline for real needs.",
+    highlights: [
+      { title: "Reads WhatsApp messages", text: "Paste the appeal families already forward, and the blood group, bags, hospital and time are filled in." },
+      { title: "Picks the right donors", text: "Ranked by distance, blood group and how often they answer. Incompatible groups and anyone who gave in the last 12 weeks are left out." },
+      { title: "Widens the search by itself", text: "A request starts within 5 km, then goes to 12 and 40 km only if too few people say yes. Answers arrive live on the page and on a map." },
+      { title: "Protects donors", text: "Families can write to one donor directly, but call and WhatsApp buttons appear only after that donor agrees. Location is turned into a neighbourhood on the phone, so the exact position is never sent." },
+      { title: "Shortage dashboard and API", text: "Which blood groups are running short in each region, how many donors finish their rest each week, and a documented JSON API. 40 automated tests." },
+    ],
+    shotsNote: "Screens from the live demo. Every donor is made up.",
     role: "Solo developer — design, backend, UI, tests and deployment",
     stack: ["Laravel", "PHP", "SQLite", "Blade", "Tailwind CSS", "JavaScript", "MapLibre", "REST API", "PHPUnit"],
     liveUrl: "https://blood-donor-finder-pk.vercel.app",

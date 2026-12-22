@@ -56,14 +56,6 @@ export default function CommandPalette() {
       perform: ({ router, pathname }) => goToSection(href, router, pathname),
     }));
 
-    const blog: PaletteItem = {
-      id: "nav-blog",
-      label: "Blog",
-      group: "Navigate",
-      icon: ArrowRight,
-      perform: ({ router }) => router.push("/blog"),
-    };
-
     const projectItems: PaletteItem[] = projects.map((project) => ({
       id: `project-${project.slug}`,
       label: project.title,
@@ -98,7 +90,7 @@ export default function CommandPalette() {
       perform: () => setTheme(resolvedTheme === "light" ? "dark" : "light"),
     };
 
-    return [...nav, blog, ...projectItems, ...socials, theme];
+    return [...nav, ...projectItems, ...socials, theme];
   }, [resolvedTheme, setTheme]);
 
   const filtered = useMemo(() => {

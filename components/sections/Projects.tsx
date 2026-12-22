@@ -9,9 +9,13 @@ const github = socialItems.find((item) => item.label === "GitHub");
 
 export default function Projects() {
   return (
-    <section id="projects" className="relative mx-auto max-w-7xl scroll-mt-24 px-6 py-24 md:px-12 lg:px-20">
+    <section id="projects" className="relative mx-auto max-w-7xl scroll-mt-24 px-6 py-16 md:px-12 md:py-20 lg:px-20">
       <Reveal>
-        <SectionHeading eyebrow="Projects" title="Selected work" number="03" />
+        <SectionHeading eyebrow="Projects" title="Projects you can open and try" number="01" />
+        <p className="mt-6 max-w-xl text-base leading-relaxed text-muted">
+          Three open live with no login. The ERP is private company software, so it has a case study
+          with screenshots.
+        </p>
       </Reveal>
 
       {projects.length === 0 ? (
@@ -40,7 +44,7 @@ export default function Projects() {
       ) : (
         <StaggerGroup
           stagger={STAGGER}
-          className={projects.length === 1 ? "mt-16 grid max-w-xl grid-cols-1 gap-8" : `mt-16 grid grid-cols-1 gap-8 sm:grid-cols-2 ${projects.length === 4 ? "" : "lg:grid-cols-3"}`}
+          className={projects.length === 1 ? "mt-12 grid max-w-xl grid-cols-1 gap-8" : `mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 ${projects.length === 4 ? "" : "lg:grid-cols-3"}`}
         >
           {projects.map((project) => (
             <StaggerItem key={project.slug}>

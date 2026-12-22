@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/site";
 
-// TODO: replace with your real production domain once you have one.
-const SITE_URL = "https://zohaibmustafa.dev";
 
 export default function robots(): MetadataRoute.Robots {
   return {

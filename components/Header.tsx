@@ -7,6 +7,7 @@ import Logo from "@/components/Logo";
 import MobileNav from "@/components/MobileNav";
 import CommandPaletteTrigger from "@/components/CommandPaletteTrigger";
 import ThemeToggle from "@/components/ThemeToggle";
+import { dockItems } from "@/lib/nav";
 
 const SCROLL_THRESHOLD = 80;
 
@@ -28,12 +29,15 @@ export default function Header() {
         <Logo />
 
         <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
-          <Link
-            href="/blog"
-            className="rounded-full px-3 py-2 text-sm text-muted transition-colors duration-300 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
-          >
-            Blog
-          </Link>
+          {dockItems.slice(1).map(({ label, href }) => (
+            <Link
+              key={label}
+              href={`/${href}`}
+              className="rounded-full px-3 py-2 text-sm text-muted transition-colors duration-300 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
+            >
+              {label}
+            </Link>
+          ))}
         </nav>
 
         <div className="flex items-center gap-2">

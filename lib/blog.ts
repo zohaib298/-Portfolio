@@ -9,6 +9,8 @@ export type PostMetadata = {
   date: string;
   summary: string;
   tags?: string[];
+  /** Drafts are left out of the blog, the feed and the sitemap. */
+  draft?: boolean;
 };
 
 export type Post = PostMetadata & {
@@ -18,7 +20,11 @@ export type Post = PostMetadata & {
 
 export async function getPostSlugs(): Promise<string[]> {
   const files = await fs.readdir(POSTS_DIR);
-  return files.filter((file) => file.endsWith(".mdx")).map((file) => file.replace(/\.mdx$/, ""));
+  const slugs = files.filter((file) => file.endsWith(".mdx")).map((file) => file.replace(/\.mdx$/, ""));
+  const drafts = await Promise.all(
+    slugs.map(async (slug) => ((await import(`@/content/blog/${slug}.mdx`)) as { metadata: PostMetadata }).metadata.draft)
+  );
+  return slugs.filter((_, i) => !drafts[i]);
 }
 
 async function getReadingTime(slug: string): Promise<string> {

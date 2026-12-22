@@ -1,9 +1,8 @@
 import type { MetadataRoute } from "next";
 import { projects } from "@/lib/data";
 import { getAllPosts } from "@/lib/blog";
+import { SITE_URL } from "@/lib/site";
 
-// TODO: replace with your real production domain once you have one.
-const SITE_URL = "https://zohaibmustafa.dev";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const projectEntries: MetadataRoute.Sitemap = projects.map((project) => ({
@@ -23,10 +22,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(),
       priority: 1,
     },
-    {
-      url: `${SITE_URL}/blog`,
-      lastModified: new Date(),
-    },
+    ...(posts.length ? [{ url: `${SITE_URL}/blog`, lastModified: new Date() }] : []),
     ...projectEntries,
     ...postEntries,
   ];

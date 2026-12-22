@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { Menu, X, Newspaper } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { dockItems } from "@/lib/nav";
 import { socialItems } from "@/lib/data";
 import { DURATION, EASE, withReducedMotion } from "@/lib/motion";
@@ -18,6 +18,8 @@ const panelVariants = {
 export default function MobileNav() {
   const [open, setOpen] = useState(false);
   const reduced = useReducedMotion();
+  const router = useRouter();
+  const pathname = usePathname();
   const panelRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
 
@@ -26,6 +28,10 @@ export default function MobileNav() {
   const handleNavClick = (e: React.MouseEvent, href: string) => {
     e.preventDefault();
     close();
+    if (pathname !== "/") {
+      router.push(`/${href}`);
+      return;
+    }
     // Let the drawer start closing before scrolling the page underneath it.
     requestAnimationFrame(() => {
       document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
@@ -131,14 +137,6 @@ export default function MobileNav() {
                     {label}
                   </a>
                 ))}
-                <Link
-                  href="/blog"
-                  onClick={close}
-                  className="flex items-center gap-3 rounded-xl px-3 py-3 text-base text-ink transition-colors duration-300 hover:bg-accent/10 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
-                >
-                  <Newspaper className="h-5 w-5" strokeWidth={1.75} />
-                  Blog
-                </Link>
               </nav>
 
               <div className="mt-6 flex items-center justify-between border-t border-line pt-6">

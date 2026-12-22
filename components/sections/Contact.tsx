@@ -1,127 +1,72 @@
 "use client";
 
-import { useActionState } from "react";
-import { useFormStatus } from "react-dom";
-import { CheckCircle2 } from "lucide-react";
+import { useState } from "react";
+import { Check, Copy, Download, Mail } from "lucide-react";
+import { FaLinkedinIn } from "react-icons/fa6";
 import { Reveal } from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
-import SocialRow from "@/components/SocialRow";
-import { submitContactForm, type ContactFormState } from "@/lib/actions";
+import { socialItems } from "@/lib/data";
+import { EMAIL } from "@/lib/site";
 
-const inputClasses =
-  "w-full rounded-xl bg-surface/80 px-4 py-3 text-sm text-ink placeholder:text-muted/70 ring-1 ring-line-strong outline-none transition-shadow focus:ring-2 focus:ring-accent";
+const linkedin = socialItems.find((item) => item.label === "LinkedIn");
+const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&su=${encodeURIComponent("Contact from your portfolio")}`;
 
-const errorInputClasses = "ring-2 ring-red-500/70 focus:ring-red-500/70";
-
-const initialState: ContactFormState = { success: false };
-
-function SubmitButton() {
-  const { pending } = useFormStatus();
-  return (
-    <button
-      type="submit"
-      disabled={pending}
-      className="mt-2 self-start rounded-full bg-accent-strong px-8 py-3 text-sm font-semibold text-white transition-transform duration-200 hover:scale-105 hover:shadow-glow-lg active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-base disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:scale-100"
-    >
-      {pending ? "Sending…" : "Send Message"}
-    </button>
-  );
-}
+const secondary =
+  "inline-flex items-center gap-2 rounded-full border border-line-strong px-6 py-3 text-base font-medium text-ink transition-colors duration-300 hover:border-accent hover:text-accent active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70";
 
 export default function Contact() {
-  const [state, formAction] = useActionState(submitContactForm, initialState);
+  const [copied, setCopied] = useState(false);
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // No clipboard access: the address is on screen and can be selected by hand.
+    }
+  };
 
   return (
-    <section id="contact" className="relative mx-auto max-w-7xl scroll-mt-24 px-6 py-24 md:px-12 lg:px-20">
-      <Reveal className="max-w-2xl">
-        <SectionHeading eyebrow="Contact" title="Let's build something together" number="04" />
-        <p className="mt-6 max-w-md text-base leading-relaxed text-muted">
-          Have a project in mind? Send a few details and I&apos;ll get back
-          to you shortly.
+    <section id="contact" className="relative mx-auto max-w-7xl scroll-mt-24 px-6 py-16 md:px-12 md:py-20 lg:px-20">
+      <Reveal>
+        <SectionHeading eyebrow="Contact" title="Hiring, or have work to automate?" number="04" />
+        <p className="mt-6 max-w-xl text-base leading-relaxed text-muted">
+          Tell me about the role or the task that takes your team too long. Email goes straight to
+          my own inbox.
         </p>
-      </Reveal>
 
-      <Reveal delay={0.15} className="mt-12 max-w-xl">
-        {state.success ? (
-          <div
-            role="status"
-            className="flex items-start gap-3 rounded-xl bg-surface/80 p-6 ring-1 ring-line-strong"
+        <p className="mt-8">
+          <a
+            href={`mailto:${EMAIL}`}
+            className="font-display text-xl font-semibold text-ink underline decoration-accent decoration-2 underline-offset-8 transition-colors duration-300 hover:text-accent sm:text-3xl"
           >
-            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-accent" strokeWidth={2} />
-            <p className="text-sm leading-relaxed text-ink">{state.message}</p>
-          </div>
-        ) : (
-          <form action={formAction} noValidate className="flex flex-col gap-4">
-            <div>
-              <label htmlFor="name" className="mb-1.5 block text-sm text-muted">
-                Name
-              </label>
-              <input
-                id="name"
-                name="name"
-                type="text"
-                autoComplete="name"
-                aria-invalid={!!state.errors?.name}
-                aria-describedby={state.errors?.name ? "name-error" : undefined}
-                className={`${inputClasses} ${state.errors?.name ? errorInputClasses : ""}`}
-              />
-              {state.errors?.name && (
-                <p id="name-error" role="alert" className="mt-1.5 text-xs text-red-400">
-                  {state.errors.name}
-                </p>
-              )}
-            </div>
+            {EMAIL}
+          </a>
+        </p>
 
-            <div>
-              <label htmlFor="email" className="mb-1.5 block text-sm text-muted">
-                Email
-              </label>
-              <input
-                id="email"
-                name="email"
-                type="email"
-                autoComplete="email"
-                aria-invalid={!!state.errors?.email}
-                aria-describedby={state.errors?.email ? "email-error" : undefined}
-                className={`${inputClasses} ${state.errors?.email ? errorInputClasses : ""}`}
-              />
-              {state.errors?.email && (
-                <p id="email-error" role="alert" className="mt-1.5 text-xs text-red-400">
-                  {state.errors.email}
-                </p>
-              )}
-            </div>
-
-            <div>
-              <label htmlFor="message" className="mb-1.5 block text-sm text-muted">
-                Message
-              </label>
-              <textarea
-                id="message"
-                name="message"
-                rows={5}
-                aria-invalid={!!state.errors?.message}
-                aria-describedby={state.errors?.message ? "message-error" : undefined}
-                className={`${inputClasses} resize-none ${state.errors?.message ? errorInputClasses : ""}`}
-              />
-              {state.errors?.message && (
-                <p id="message-error" role="alert" className="mt-1.5 text-xs text-red-400">
-                  {state.errors.message}
-                </p>
-              )}
-            </div>
-
-            {state.message && !state.success && (
-              <p role="alert" className="text-sm text-red-400">
-                {state.message}
-              </p>
-            )}
-
-            <SubmitButton />
-          </form>
-        )}
-
-        <SocialRow className="mt-10" />
+        <div className="mt-8 flex flex-wrap gap-3">
+          <a
+            href={gmail}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full bg-accent-strong px-6 py-3 text-base font-semibold text-white transition-shadow duration-200 hover:shadow-glow-md active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-base"
+          >
+            <Mail className="h-4 w-4" strokeWidth={2} /> Write in Gmail
+          </a>
+          <button type="button" onClick={copy} className={secondary}>
+            {copied ? <Check className="h-4 w-4" strokeWidth={2} /> : <Copy className="h-4 w-4" strokeWidth={2} />}
+            <span aria-live="polite">{copied ? "Address copied" : "Copy address"}</span>
+          </button>
+          {linkedin && (
+            <a href={linkedin.href} target="_blank" rel="noopener noreferrer" className={secondary}>
+              <FaLinkedinIn className="h-4 w-4" /> LinkedIn
+            </a>
+          )}
+          <a href="/resume.pdf" download="Zohaib_Mustafa_CV.pdf" className={secondary}>
+            <Download className="h-4 w-4" strokeWidth={2} /> Download CV
+          </a>
+        </div>
       </Reveal>
     </section>
   );

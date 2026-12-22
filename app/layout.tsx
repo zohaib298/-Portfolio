@@ -5,6 +5,7 @@ import "./globals.css";
 import NoiseOverlay from "@/components/NoiseOverlay";
 import CommandPalette from "@/components/CommandPalette";
 import { socialItems } from "@/lib/data";
+import { EMAIL, SITE_DESCRIPTION, SITE_NAME, SITE_ROLE, SITE_URL } from "@/lib/site";
 
 // Display font — headings and the logo wordmark.
 const sora = Sora({
@@ -19,21 +20,15 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
-// TODO: replace with your real production domain once you have one.
-const SITE_URL = "https://zohaibmustafa.dev";
-const SITE_NAME = "Zohaib Mustafa";
-const SITE_DESCRIPTION =
-  "AI automation, ERP and web development — software a business actually runs on.";
-
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} — AI Automation & Software Developer`,
-    template: `%s — ${SITE_NAME}`,
+    default: `${SITE_NAME}: ${SITE_ROLE}`,
+    template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
   openGraph: {
-    title: `${SITE_NAME} — AI Automation & Software Developer`,
+    title: `${SITE_NAME}: ${SITE_ROLE}`,
     description: SITE_DESCRIPTION,
     url: SITE_URL,
     siteName: SITE_NAME,
@@ -41,7 +36,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE_NAME} — AI Automation & Software Developer`,
+    title: `${SITE_NAME}: ${SITE_ROLE}`,
     description: SITE_DESCRIPTION,
   },
   alternates: {
@@ -53,9 +48,9 @@ const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: SITE_NAME,
-  jobTitle: "AI Automation & Software Developer",
+  jobTitle: SITE_ROLE,
   url: SITE_URL,
-  email: "mailto:zohaibmustafa200@gmail.com",
+  email: `mailto:${EMAIL}`,
   sameAs: socialItems.filter((item) => item.external).map((item) => item.href),
 };
 
