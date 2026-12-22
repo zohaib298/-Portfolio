@@ -7,7 +7,7 @@ import { EMAIL } from "@/lib/site";
 type Icon = ComponentType<{ className?: string }>;
 
 export const skillGroups: { label: string; skills: string[] }[] = [
-  { label: "Back end", skills: ["Laravel", "PHP", "SQL"] },
+  { label: "Back end", skills: ["Laravel", "PHP", "MySQL", "SQL", "REST APIs"] },
   { label: "Front end", skills: ["HTML", "CSS", "JavaScript", "Tailwind CSS"] },
   { label: "AI and automation", skills: ["Claude", "Claude Code", "n8n"] },
   { label: "Also used", skills: ["React", "Next.js", "Node.js", "TypeScript", "Chrome extensions", "Git"] },
