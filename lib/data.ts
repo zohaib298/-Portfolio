@@ -156,21 +156,22 @@ export const projects: Project[] = [
     slug: "blood-donor-finder",
     title: "Blood Donor Finder — live demo",
     summary:
-      "Choose a blood group and area, see which donors nearby can give today, ask them, and watch the answers come in.",
+      "Paste a WhatsApp blood appeal and the form fills itself. The app asks the best-matched donors nearby and widens the search until every bag is covered.",
     problem:
       "In Pakistan, families often look for blood by forwarding messages on WhatsApp. They don't know which groups are compatible, who lives nearby, or who gave too recently to give again, and donors' phone numbers end up in public groups.",
     built:
-      "A Laravel app for five cities. Pick a blood group and a neighbourhood and it lists donors who can give today: same group first, then other groups with compatible red cells, nearest first, leaving out anyone who gave in the last 12 weeks. A request asks up to three donors per bag; their answers appear on the page as they arrive, and the family confirms people until every bag is covered. Donors make a card, see which requests nearby they can help, offer to come, and record a donation, which starts their rest period. Lists never show a phone number, and \"Use my location\" works out the neighbourhood on the phone, so the exact position is never sent. The public demo uses invented donors and simulated answers, says so on every page, and gives the Red Crescent helpline for real needs. Tests cover the full compatibility table, rest periods and the request flow.",
+      "A Laravel app for five cities. It reads the WhatsApp messages families already forward and fills in the blood group, bags, hospital and time. Donors are ranked by distance, blood group and how often they answer, leaving out incompatible groups and anyone who gave in the last 12 weeks. A request starts within 5 km and widens to 12 and then 40 km only if too few people say yes, with answers arriving live on the page and on a map. A dashboard shows which blood groups are running short in each region and how many donors finish their rest each week. Donors get a card with nearby requests, a rest timer and a calendar reminder, and there is a JSON API with documentation. Lists never show a phone number, and \"Use my location\" works out the neighbourhood on the phone, so the exact position is never sent. The public demo uses invented donors and simulated answers, says so on every page, and gives the Red Crescent helpline for real needs. 35 automated tests.",
     role: "Solo developer — design, backend, UI, tests and deployment",
-    stack: ["Laravel", "PHP", "SQLite", "Blade", "Tailwind CSS", "JavaScript", "PHPUnit"],
+    stack: ["Laravel", "PHP", "SQLite", "Blade", "Tailwind CSS", "JavaScript", "MapLibre", "REST API", "PHPUnit"],
     liveUrl: "https://blood-donor-finder-pk.vercel.app",
     repoUrl: "https://github.com/zohaib298/blood-donor-finder",
-    thumbnail: "/projects/blood-donor-home.jpg",
+    thumbnail: "/projects/blood-donor-v2-home.jpg",
     gallery: [
-      { src: "/projects/blood-donor-home.jpg", alt: "Home page: eight blood groups shown as blood bag labels", width: 1600, height: 1000 },
-      { src: "/projects/blood-donor-donors.jpg", alt: "B positive donors near Gulberg, Lahore, grouped by distance", width: 1600, height: 1000 },
-      { src: "/projects/blood-donor-request.jpg", alt: "A request with one of two bags covered and donors' answers arriving", width: 1600, height: 1000 },
-      { src: "/projects/blood-donor-card.jpg", alt: "Donor card beside the nearby requests this donor can help", width: 1600, height: 1000 },
+      { src: "/projects/blood-donor-v2-home.jpg", alt: "Home page: eight blood groups shown as blood bag labels", width: 1600, height: 1000 },
+      { src: "/projects/blood-donor-v2-request.jpg", alt: "A request with one of two bags covered, donors' answers and a live map", width: 1600, height: 1000 },
+      { src: "/projects/blood-donor-v2-message.jpg", alt: "Pasting a WhatsApp message to fill in the request form", width: 1600, height: 1000 },
+      { src: "/projects/blood-donor-v2-donors.jpg", alt: "B positive donors near Gulberg, Lahore, on a map and by distance", width: 1600, height: 1000 },
+      { src: "/projects/blood-donor-v2-dashboard.jpg", alt: "Dashboard of blood shortages by region and blood group", width: 1600, height: 1000 },
     ],
   },
 ];
